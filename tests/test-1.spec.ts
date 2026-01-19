@@ -1,0 +1,32 @@
+import { test, expect } from "@playwright/test";
+
+test("test", async ({ page }) => {
+  await page.goto("https://practicesoftwaretesting.com/");
+  await page.locator('[data-test="nav-sign-in"]').click();
+  await page.locator('[data-test="register-link"]').click();
+  await page.locator('[data-test="first-name"]').click();
+  await page.locator('[data-test="first-name"]').fill("firstnamr");
+  await page.locator('[data-test="last-name"]').click();
+  await page.locator('[data-test="last-name"]').fill("lastname");
+  await page.locator('[data-test="dob"]').click();
+  await page.locator('[data-test="dob"]').fill("1999-15-8");
+  await page.locator('[data-test="dob"]').press("ArrowLeft");
+  await page.locator('[data-test="dob"]').fill("1999-12-08");
+  await page.locator('[data-test="street"]').click();
+  await page.locator('[data-test="street"]').fill("testing stret");
+  await page.locator('[data-test="postal_code"]').click();
+  await page.locator('[data-test="postal_code"]').fill("55555");
+  await page.locator('[data-test="city"]').click();
+  await page.locator('[data-test="city"]').fill("new york");
+  await page.locator('[data-test="state"]').click();
+  await page.locator('[data-test="state"]').fill("new york");
+  await page.locator('[data-test="country"]').selectOption("AE");
+  await page.locator('[data-test="country"]').selectOption("US");
+  await page.locator('[data-test="phone"]').click();
+  await page.locator('[data-test="phone"]').fill("1254578549");
+  await page.locator('[data-test="email"]').click();
+  await page.locator('[data-test="email"]').fill("hellohello2345@gmail.com");
+  await page.locator('[data-test="password"]').click();
+  await page.locator('[data-test="password"]').fill("ThisisWAR23456@");
+  await page.locator('[data-test="register-submit"]').click();
+});
